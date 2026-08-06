@@ -1,0 +1,55 @@
+<header class="top-navbar">
+    <div class="d-flex align-items-center">
+        <button class="btn btn-icon sidebar-toggle me-3" id="sidebarToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="search-box d-none d-md-flex align-items-center">
+            <i class="fa-solid fa-magnifying-glass text-muted ms-3"></i>
+            <input type="text" class="form-control border-0 shadow-none bg-transparent" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="navbar-actions d-flex align-items-center gap-2">
+        <button class="btn btn-icon" id="darkModeToggle" title="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="dropdown d-none d-sm-block">
+            <button class="btn btn-icon dropdown-toggle hide-arrow" type="button" data-bs-toggle="dropdown">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item active" href="#">English (US)</a></li>
+                <li><a class="dropdown-item" href="#">Spanish</a></li>
+                <li><a class="dropdown-item" href="#">French</a></li>
+            </ul>
+        </div>
+
+        <button class="btn btn-icon position-relative">
+            <i class="fa-regular fa-envelope"></i>
+            <span class="position-absolute top-25 start-75 translate-middle p-1 bg-success border border-light rounded-circle"></span>
+        </button>
+
+        <button class="btn btn-icon position-relative me-3">
+            <i class="fa-regular fa-bell"></i>
+            <span class="position-absolute top-25 start-75 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem;">4</span>
+        </button>
+
+        <div class="dropdown user-dropdown">
+            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="User" class="avatar rounded-circle border border-2 border-primary-subtle" width="40" height="40" id="navbarAvatar">
+                <div class="d-none d-md-block ms-2 text-start">
+                    <span class="d-block fw-bold text-dark lh-1" style="font-size: 0.85rem;" id="navbarUserName">Admin User</span>
+                    <span class="d-block text-muted lh-1 mt-1" style="font-size: 0.75rem;" id="navbarUserRole">Super Admin</span>
+                </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end mt-2 shadow-sm border-0">
+                <li><a class="dropdown-item" href="#"><i class="fa-regular fa-user me-2 text-muted"></i> My Profile</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear me-2 text-muted"></i> Settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</header>

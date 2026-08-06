@@ -1,0 +1,495 @@
+[
+  {
+    "id": 1,
+    "title": "Premium Leather Jacket",
+    "price": 120.0,
+    "description": "High-quality leather jacket for a stylish look.",
+    "category": "Clothing",
+    "image": "/static/image/p1.jpg",
+    "rating": {
+      "rate": 4.5,
+      "count": 120
+    }
+  },
+  {
+    "id": 2,
+    "title": "Elegant Wrist Watch",
+    "price": 85.0,
+    "description": "Classic design watch suitable for all occasions.",
+    "category": "Accessories",
+    "image": "/static/image/p2.jpg",
+    "rating": {
+      "rate": 4.8,
+      "count": 85
+    }
+  },
+  {
+    "id": 3,
+    "title": "Casual Denim Jeans",
+    "price": 45.0,
+    "description": "Comfortable and durable denim jeans for everyday wear.",
+    "category": "Clothing",
+    "image": "/static/image/p3.jpg",
+    "rating": {
+      "rate": 4.2,
+      "count": 210
+    }
+  },
+  {
+    "id": 4,
+    "title": "Sporty Sneakers",
+    "price": 60.0,
+    "description": "Lightweight sneakers perfect for running and training.",
+    "category": "Footwear",
+    "image": "/static/image/p4.jpg",
+    "rating": {
+      "rate": 4.6,
+      "count": 150
+    }
+  },
+  {
+    "id": 5,
+    "title": "Modern Backpack",
+    "price": 55.0,
+    "description": "Spacious backpack with multiple compartments.",
+    "category": "Accessories",
+    "image": "/static/image/p5.jpg",
+    "rating": {
+      "rate": 4.4,
+      "count": 95
+    }
+  },
+  {
+    "id": 6,
+    "title": "Stylish Sunglasses",
+    "price": 30.0,
+    "description": "UV protection sunglasses with a modern frame.",
+    "category": "Accessories",
+    "image": "/static/image/p6.jpg",
+    "rating": {
+      "rate": 4.7,
+      "count": 60
+    }
+  },
+  {
+    "id": 7,
+    "title": "Winter Woolen Scarf",
+    "price": 25.0,
+    "description": "Soft and warm woolen scarf for cold days.",
+    "category": "Clothing",
+    "image": "/static/image/p7.jpg",
+    "rating": {
+      "rate": 4.3,
+      "count": 80
+    }
+  },
+  {
+    "id": 8,
+    "title": "Classic Leather Belt",
+    "price": 20.0,
+    "description": "Genuine leather belt with a metal buckle.",
+    "category": "Accessories",
+    "image": "/static/image/p8.jpg",
+    "rating": {
+      "rate": 4.5,
+      "count": 45
+    }
+  },
+  {
+    "id": 9,
+    "title": "Summer Cotton Shirt",
+    "price": 35.0,
+    "description": "Breathable cotton shirt for the summer season.",
+    "category": "Clothing",
+    "image": "/static/image/pp9.jpg",
+    "rating": {
+      "rate": 4.1,
+      "count": 110
+    }
+  },
+  {
+    "id": 10,
+    "title": "Formal Suit Jacket",
+    "price": 150.0,
+    "description": "Professional suit jacket for formal events.",
+    "category": "Clothing",
+    "image": "/static/image/p10.jpg",
+    "rating": {
+      "rate": 4.9,
+      "count": 30
+    }
+  },
+  {
+    "id": 11,
+    "title": "Graphic T-Shirt",
+    "price": 20.0,
+    "description": "Cool graphic T-shirt made of 100% cotton.",
+    "category": "Clothing",
+    "image": "/static/image/p12.jpg",
+    "rating": {
+      "rate": 4.4,
+      "count": 140
+    }
+  },
+  {
+    "id": 12,
+    "title": "Designer Handbag",
+    "price": 95.0,
+    "description": "Elegant handbag for modern women.",
+    "category": "Accessories",
+    "image": "/static/image/p13.jpg",
+    "rating": {
+      "rate": 4.8,
+      "count": 55
+    }
+  },
+  {
+    "id": 13,
+    "title": "Wireless Bluetooth Headphones",
+    "price": 70.0,
+    "description": "High-fidelity sound with noise cancellation.",
+    "category": "Electronics",
+    "image": "/static/image/p14.jpg",
+    "rating": {
+      "rate": 4.6,
+      "count": 200
+    }
+  },
+  {
+    "id": 14,
+    "title": "Running Shoes",
+    "price": 65.0,
+    "description": "High-performance running shoes for athletes.",
+    "category": "Footwear",
+    "image": "/static/image/p15.jpg",
+    "rating": {
+      "rate": 4.5,
+      "count": 180
+    }
+  },
+  {
+    "id": 15,
+    "title": "Knit Sweater",
+    "price": 40.0,
+    "description": "Cozy knit sweater for chilly evenings.",
+    "category": "Clothing",
+    "image": "/static/image/p16.jpg",
+    "rating": {
+      "rate": 4.3,
+      "count": 90
+    }
+  },
+  {
+    "id": 16,
+    "title": "Leather Wallet",
+    "price": 25.0,
+    "description": "Slim leather wallet with multiple card slots.",
+    "category": "Accessories",
+    "image": "/static/image/p17.jpg",
+    "rating": {
+      "rate": 4.6,
+      "count": 75
+    }
+  },
+  {
+    "id": 17,
+    "title": "Canvas Tote Bag",
+    "price": 15.0,
+    "description": "Reusable canvas tote bag for eco-friendly shopping.",
+    "category": "Accessories",
+    "image": "/static/image/p18.jpg",
+    "rating": {
+      "rate": 4.2,
+      "count": 50
+    }
+  },
+  {
+    "id": 18,
+    "title": "Polo Shirt",
+    "price": 30.0,
+    "description": "Classic polo shirt for a smart-casual look.",
+    "category": "Clothing",
+    "image": "/static/image/p19.jpg",
+    "rating": {
+      "rate": 4.4,
+      "count": 85
+    }
+  },
+  {
+    "id": 19,
+    "title": "Beanie Hat",
+    "price": 12.0,
+    "description": "Warm beanie hat for winter.",
+    "category": "Accessories",
+    "image": "/static/image/p20.jpg",
+    "rating": {
+      "rate": 4.5,
+      "count": 40
+    }
+  },
+  {
+    "id": 20,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/PP22.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 21,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p23.jpeg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 22,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p24.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 23,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p25.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 24,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p26.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 24,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p45.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 25,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p28.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 26,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p29.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 27,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p30.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 28,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p31.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 29,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p32.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 30,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p33.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 31,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p34.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 32,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p35.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 33,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p36.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 34,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p37.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 35,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p38.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 36,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p39.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 37,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p46.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 38,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p41.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 39,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p42.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  },
+  {
+    "id": 40,
+    "title": "Special Edition Item",
+    "price": 200.0,
+    "description": "Limited edition collector's item.",
+    "category": "Misc",
+    "image": "/static/image/p43.jpg",
+    "rating": {
+      "rate": 5.0,
+      "count": 15
+    }
+  }
+]
+

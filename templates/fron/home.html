@@ -4,41 +4,80 @@
 
 {% block extra_css %}
 <style>
-.hero-section {
-    padding: 120px 0;
-    background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent),
-                radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent);
-}
+    .hero-section {
+        padding: 120px 0;
+        padding-bottom: 0;
+        background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent),
+            radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent);
+    }
 
-.hero-title {
-    font-size: 4rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-}
+    .floating-img {
+        max-height: 800px !important;
+        animation: float 6s ease-in-out infinite;
+        filter: drop-shadow(0 20px 40px rgba(59, 130, 246, 0.2));
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
 
-.hero-subtitle {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
-    max-width: 600px;
-}
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-25px) rotate(1deg);
+        }
+    }
 
-.section-title {
-    font-weight: 800;
-    margin-bottom: 3rem;
-    text-align: center;
-}
+    .floating-img:hover {
+        transform: scale(1.05) translateY(-10px) !important;
+        filter: drop-shadow(0 40px 80px rgba(59, 130, 246, 0.4)) !important;
+        animation-play-state: paused;
+    }
 
-.category-badge {
-    text-transform: uppercase;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--primary);
-    margin-bottom: 0.5rem;
-    display: block;
-}
+    .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+    }
+
+    .text-reveal {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+    }
+
+    .text-reveal-content {
+        display: inline-block;
+        transform: translateY(100%);
+        transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible .text-reveal-content {
+        transform: translateY(0);
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .category-badge {
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
 </style>
 {% endblock %}
 
@@ -49,17 +88,19 @@
         <div class="row align-items-center">
             <div class="col-lg-6 reveal reveal-fade-up">
                 <h1 class="hero-title">
-                    <span class="text-reveal"><span class="text-reveal-content">Elevate Your</span></span><br>
+                    <span class="text-reveal"><span class="text-reveal-content">SEANGHAI Your</span></span><br>
                     <span class="text-reveal"><span class="text-reveal-content text-primary">Lifestyle</span></span>
                 </h1>
-                <p class="hero-subtitle">Experience the pinnacle of design and functionality with our curated collection of premium essentials.</p>
+                <p class="hero-subtitle">Experience the pinnacle of design and functionality with our curated collection
+                    of premium essentials.</p>
                 <div class="d-flex gap-3">
-                    <a href="/product" class="btn btn-premium btn-lg">Shop Collection</a>
+                    <a href="{{ url_for('product_list') }}" class="btn btn-premium btn-lg">Shop Collection</a>
                     <a href="#featured" class="btn btn-outline-light btn-lg">View Featured</a>
                 </div>
             </div>
             <div class="col-lg-6 d-none d-lg-block reveal reveal-fade-in stagger-2">
-                <img src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" alt="Featured" class="img-fluid floating-img" style="max-height: 500px; filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5));">
+                <img src="/static/image/back1.png" alt="Featured" class="img-fluid floating-img"
+                    style="max-height: 5000px; ">
             </div>
         </div>
     </div>
@@ -80,23 +121,23 @@
                     <h5 class="mb-2" style="font-size: 1rem; height: 3rem; overflow: hidden;">{{ p.title }}</h5>
                     <div class="d-flex justify-content-between align-items-center mt-3">
                         <span class="product-price">${{ p.price }}</span>
-                        <div class="d-flex gap-2">
-                            <a href="/product/{{ p.id }}" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-eye"></i></a>
-                            <button class="btn btn-sm btn-premium rounded-circle add-to-cart-btn"
-                                    data-id="{{ p.id }}"
-                                    data-title="{{ p.title }}"
-                                    data-price="{{ p.price }}"
-                                    data-image="{{ p.image }}">
-                                <i class="bi bi-plus-lg"></i>
-                            </button>
-                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', id=p.id) }}" class="btn-view-detail" title="View Details">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <button class="btn-add-to-cart add-to-cart-btn" data-id="{{ p.id }}" data-title="{{ p.title }}"
+                            data-price="{{ p.price }}" data-image="{{ p.image }}">
+                            <i class="bi bi-bag-plus"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
             </div>
             {% endfor %}
         </div>
         <div class="text-center mt-5">
-            <a href="/product" class="text-primary text-decoration-none fw-bold">View All Products <i class="bi bi-arrow-right"></i></a>
+            <a href="{{ url_for('product_list') }}" class="text-primary text-decoration-none fw-bold">View All Products <i
+                    class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 </section>
@@ -109,7 +150,8 @@
             <div class="d-flex justify-content-center">
                 <div class="input-group" style="max-width: 440px;">
                     <input type="email" class="form-control" placeholder="Enter your email">
-                    <button class="btn btn-premium" type="button" style="border-radius: 0 8px 8px 0 !important;">Subscribe</button>
+                    <button class="btn btn-premium" type="button"
+                        style="border-radius: 0 8px 8px 0 !important;">Subscribe</button>
                 </div>
             </div>
         </div>
@@ -118,15 +160,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    // Simple floating animation
-    const img = document.querySelector('.floating-img');
-    if (img) {
-        let angle = 0;
-        setInterval(() => {
-            angle += 0.05;
-            img.style.transform = `translateY(${Math.sin(angle) * 15}px)`;
-        }, 30);
-    }
-</script>
+
 {% endblock %}

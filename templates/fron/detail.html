@@ -2,27 +2,37 @@
 
 {% block title %}{{ product.title }} | STELLAR{% endblock %}
 
+{% block extra_css %}
+<style>
+    .text-muted {
+        color: #808ea5 !important;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <section class="py-5">
     <div class="container">
         <nav aria-label="breadcrumb" class="mb-5">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
-                <li class="breadcrumb-item"><a href="/product" class="text-decoration-none">Shop</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('home') }}" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('product_list') }}" class="text-decoration-none">Shop</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{ product.title[:30] }}...</li>
             </ol>
         </nav>
 
         <div class="row g-5">
             <div class="col-lg-6 reveal">
-                <div class="card-product p-5 d-flex align-items-center justify-content-center" style="min-height: 500px; background: #ffffff;">
-                    <img src="{{ product.image }}" alt="{{ product.title }}" class="img-fluid" style="max-height: 400px; object-fit: contain;">
+                <div class="card-product d-flex align-items-center justify-content-center overflow-hidden"
+                    style="min-height: 500px; background: #ffffff; padding: 0;">
+                    <img src="{{ product.image }}" alt="{{ product.title }}" class="img-fluid"
+                        style="width: 100%; height: 500px; object-fit: cover;">
                 </div>
             </div>
             <div class="col-lg-6 reveal">
                 <span class="text-primary fw-bold text-uppercase small mb-2 d-block">{{ product.category }}</span>
                 <h1 class="fw-bold mb-3" style="font-size: 2.5rem; line-height: 1.2;">{{ product.title }}</h1>
-                
+
                 <div class="d-flex align-items-center mb-4">
                     <div class="text-warning me-2">
                         <i class="bi bi-star-fill"></i>
@@ -31,25 +41,29 @@
                         <i class="bi bi-star-fill"></i>
                         <i class="bi bi-star-half"></i>
                     </div>
-                    <span class="text-muted small">({{ product.rating.count }} Customer Reviews)</span>
+                    {% if product.rating %}
+                    <span class="text-muted small text-gray-700">({{ product.rating.count }} Customer Reviews)</span>
+                    {% else %}
+                    <span class="text-muted small text-gray-700">(0 Customer Reviews)</span>
+                    {% endif %}
                 </div>
 
                 <h2 class="product-price mb-4" style="font-size: 2.5rem;">${{ product.price }}</h2>
-                
+
                 <p class="mb-5" style="font-size: 1.05rem; line-height: 1.7;">{{ product.description }}</p>
 
                 <div class="row g-3 mb-5">
                     <div class="col-sm-6">
-                        <button class="btn btn-premium w-100 py-3 add-to-cart-btn"
-                                data-id="{{ product.id }}"
-                                data-title="{{ product.title }}"
-                                data-price="{{ product.price }}"
-                                data-image="{{ product.image }}">
+                        <button class="btn btn-premium w-100 py-3 add-to-cart-btn" data-id="{{ product.id }}"
+                            data-title="{{ product.title }}" data-price="{{ product.price }}"
+                            data-image="{{ product.image }}">
                             <i class="bi bi-bag-plus me-2"></i> Add to Cart
                         </button>
                     </div>
                     <div class="col-sm-6">
-                        <a href="/checkout" class="btn btn-outline-dark w-100 py-3" style="border-radius: 10px;">Buy It Now</a>
+                        <button class="btn btn-outline-dark w-100 py-3" style="border-radius: 10px;" onclick="openQRModal('{{ product.id }}', '{{ product.title }}', '{{ product.price }}')">
+                            <i class="bi bi-qr-code-scan me-2"></i> Pay with QR
+                        </button>
                     </div>
                 </div>
 
@@ -60,7 +74,8 @@
                         </div>
                         <div>
                             <div class="fw-bold">Free Express Shipping</div>
-                            <div class="text-muted small">Estimated delivery within 2-3 business days</div>
+                            <div class="text-muted small text-gray-700">Estimated delivery within 2-3 business days
+                            </div>
                         </div>
                     </div>
                     <div class="d-flex align-items-center">
@@ -69,7 +84,7 @@
                         </div>
                         <div>
                             <div class="fw-bold">Secure Transactions</div>
-                            <div class="text-muted small">Your security is our top priority</div>
+                            <div class="text-muted small text-gray-700">Your security is our top priority</div>
                         </div>
                     </div>
                 </div>
@@ -77,4 +92,108 @@
         </div>
     </div>
 </section>
+
+<!-- Related Products -->
+{% if related_products %}
+<section class="py-5 bg-darker border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="container">
+        <h3 class="fw-bold mb-4 reveal reveal-fade-up">Related Products</h3>
+        <div class="row g-4">
+            {% for p in related_products %}
+            <div class="col-md-6 col-lg-3 reveal reveal-fade-up stagger-{{ loop.index }}">
+                <div class="card-product p-3">
+                    <div class="product-image-container rounded-4 mb-3">
+                        <img src="{{ p.image }}" alt="{{ p.title }}" class="product-image">
+                    </div>
+                    <span class="category-badge">{{ p.category }}</span>
+                    <h5 class="mb-2" style="font-size: 1rem; height: 3rem; overflow: hidden;">{{ p.title }}</h5>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="product-price">${{ p.price }}</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', id=p.id) }}" class="btn-view-detail" title="View Details">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <button class="btn-add-to-cart add-to-cart-btn"
+                                data-id="{{ p.id }}"
+                                data-title="{{ p.title }}"
+                                data-price="{{ p.price }}"
+                                data-image="{{ p.image }}">
+                            <i class="bi bi-bag-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<div class="modal fade" id="qrModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-primary rounded-5 p-4 text-center shadow-lg">
+            <h3 class="fw-bold mb-1 text-white">Quick Pay</h3>
+            <p id="qr-product-title" class="text-white opacity-50 small mb-4"></p>
+            
+            <div class="card-product p-4 bg-white d-inline-block mx-auto rounded-4 mb-4 border-0">
+                <div id="product-qr-code"></div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center mb-4">
+                <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                <span class="small text-white opacity-75">Waiting for payment...</span>
+            </div>
+
+            <button class="btn btn-outline-light w-100 py-3" data-bs-dismiss="modal" style="border-radius: 12px;">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Success Modal -->
+<div class="modal fade" id="quickSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-success rounded-5 p-5 text-center shadow-lg">
+            <i class="bi bi-check-circle-fill text-success mb-4" style="font-size: 4rem;"></i>
+            <h2 class="fw-bold mb-3 text-white">Payment Received!</h2>
+            <p class="text-white opacity-75 mb-4">Your order for <strong id="success-product-title" class="text-white"></strong> has been placed.</p>
+            <button class="btn btn-success w-100 py-3" data-bs-dismiss="modal" style="border-radius: 12px;">Awesome</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openQRModal(id, title, price) {
+        document.getElementById('qr-product-title').textContent = title + ' - $' + price;
+        const qrContainer = document.getElementById('product-qr-code');
+        qrContainer.innerHTML = '';
+        
+        new QRCode(qrContainer, {
+            text: `STELLAR_QUICK_PAY_${id}_${price}`,
+            width: 180,
+            height: 180,
+            colorDark: "#0f172a",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        const modal = new bootstrap.Modal(document.getElementById('qrModal'));
+        modal.show();
+
+        // Simulate payment success after 4 seconds
+        setTimeout(() => {
+            const qrModalEl = document.getElementById('qrModal');
+            const currentModal = bootstrap.Modal.getInstance(qrModalEl);
+            if (currentModal && qrModalEl.classList.contains('show')) {
+                currentModal.hide();
+                document.getElementById('success-product-title').textContent = title;
+                setTimeout(() => {
+                    new bootstrap.Modal(document.getElementById('quickSuccessModal')).show();
+                }, 500);
+            }
+        }, 4000);
+    }
+</script>
 {% endblock %}

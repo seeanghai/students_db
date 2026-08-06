@@ -1,0 +1,125 @@
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+        <i class="fa-solid fa-shield-halved me-2 text-primary"></i> <span class="brand-text">EnterpriseAdmin</span>
+    </div>
+
+    <div class="sidebar-search d-block d-md-none p-3">
+        <input type="text" class="form-control form-control-sm" placeholder="Search menu...">
+    </div>
+
+    <ul class="sidebar-nav list-unstyled" id="mainSidebar">
+        <li class="nav-item">
+            <a href="{{ url_for('admin_dashboard_full') }}" class="nav-link {% if module == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </a>
+        </li>
+        
+        <!-- User Management (Super Admin Only) -->
+        <li class="nav-title mt-3 mb-2 px-3 text-muted text-uppercase fw-bold auth-restricted" data-role="super_admin" style="font-size: 0.75rem;">User Management</li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="{{ url_for('admin_user_list') }}" class="nav-link {% if module == 'users' %}active{% endif %}">
+                <i class="fa-solid fa-users-gear"></i> <span>List User</span>
+            </a>
+        </li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="{{ url_for('admin_user_add') }}" class="nav-link {% if module == 'add_user' %}active{% endif %}">
+                <i class="fa-solid fa-user-plus"></i> <span>Add User</span>
+            </a>
+        </li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="{{ url_for('admin_roles') }}" class="nav-link {% if module == 'roles' %}active{% endif %}">
+                <i class="fa-solid fa-user-shield"></i> <span>Roles</span>
+            </a>
+        </li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="{{ url_for('admin_permissions') }}" class="nav-link {% if module == 'permissions' %}active{% endif %}">
+                <i class="fa-solid fa-key"></i> <span>Permissions</span>
+            </a>
+        </li>
+
+        <!-- Product Management (Both, though permissions differ inside) -->
+        <li class="nav-title mt-3 mb-2 px-3 text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Business</li>
+        <li class="nav-item">
+            <a href="{{ url_for('admin_products') }}" class="nav-link {% if module == 'products' %}active{% endif %}">
+                <i class="fa-solid fa-box-open"></i> <span>Products</span>
+            </a>
+        </li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-tags"></i> <span>Categories</span>
+            </a>
+        </li>
+        
+        <!-- Inventory (Super Admin Only) -->
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-warehouse"></i> <span>Inventory</span>
+            </a>
+        </li>
+
+        <!-- Orders (Both) -->
+        <li class="nav-item">
+            <a href="{{ url_for('admin_orders') }}" class="nav-link {% if module == 'orders' %}active{% endif %}">
+                <i class="fa-solid fa-clipboard-list"></i> <span>Orders</span>
+                <span class="badge bg-danger ms-auto rounded-pill">14</span>
+            </a>
+        </li>
+
+        <!-- Customers & Suppliers (Super Admin Only) -->
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-users"></i> <span>Customers</span>
+            </a>
+        </li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-truck-field"></i> <span>Suppliers</span>
+            </a>
+        </li>
+
+        <!-- Reports & Analytics (Super Admin Only) -->
+        <li class="nav-title mt-3 mb-2 px-3 text-muted text-uppercase fw-bold auth-restricted" data-role="super_admin" style="font-size: 0.75rem;">Analytics</li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i> <span>Analytics</span>
+            </a>
+        </li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-file-invoice"></i> <span>Reports</span>
+            </a>
+        </li>
+
+        <!-- System (Super Admin Only) -->
+        <li class="nav-title mt-3 mb-2 px-3 text-muted text-uppercase fw-bold auth-restricted" data-role="super_admin" style="font-size: 0.75rem;">System</li>
+        <li class="nav-item auth-restricted" data-role="super_admin">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </li>
+
+        <!-- Account (Both) -->
+        <li class="nav-title mt-3 mb-2 px-3 text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Account</li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-user"></i> <span>Profile</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-lock"></i> <span>Change Password</span>
+            </a>
+        </li>
+        <li class="nav-item mt-3">
+            <a href="#" class="nav-link text-danger" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</aside>

@@ -1,0 +1,298 @@
+{% extends "admin/shared/master.html" %}
+
+{% block title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Dashboard Overview</h4>
+        <p class="text-muted mb-0">Welcome back, Admin! Here is what's happening with your store today.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-download me-1"></i> Export Report</button>
+        <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i> Add Product</button>
+    </div>
+</div>
+
+<!-- Revenue Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-title mb-1">Total Revenue</div>
+                        <div class="stat-value">$124,563.00</div>
+                    </div>
+                    <div class="stat-icon-box badge-soft-primary">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                </div>
+                <div class="mt-3 text-sm">
+                    <span class="badge badge-soft-success me-1"><i class="fa-solid fa-arrow-up"></i> 14.5%</span>
+                    <span class="text-muted">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-title mb-1">Total Orders</div>
+                        <div class="stat-value">8,459</div>
+                    </div>
+                    <div class="stat-icon-box badge-soft-success">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+                <div class="mt-3 text-sm">
+                    <span class="badge badge-soft-success me-1"><i class="fa-solid fa-arrow-up"></i> 8.2%</span>
+                    <span class="text-muted">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-title mb-1">Total Customers</div>
+                        <div class="stat-value">33,493</div>
+                    </div>
+                    <div class="stat-icon-box badge-soft-info">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <div class="mt-3 text-sm">
+                    <span class="badge badge-soft-success me-1"><i class="fa-solid fa-arrow-up"></i> 2.4%</span>
+                    <span class="text-muted">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-title mb-1">Pending Orders</div>
+                        <div class="stat-value">142</div>
+                    </div>
+                    <div class="stat-icon-box badge-soft-warning">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                </div>
+                <div class="mt-3 text-sm">
+                    <span class="badge badge-soft-danger me-1"><i class="fa-solid fa-arrow-down"></i> -1.2%</span>
+                    <span class="text-muted">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row g-4 mb-4">
+    <div class="col-12 col-xl-8">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h6 class="mb-0 fw-bold">Sales Analytics</h6>
+                <select class="form-select form-select-sm w-auto shadow-none border-0 bg-light">
+                    <option>This Year</option>
+                    <option>Last Year</option>
+                </select>
+            </div>
+            <div class="card-body px-2 px-md-3">
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-xl-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold">Revenue by Category</h6>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <div class="chart-container-sm">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tables & Timeline -->
+<div class="row g-4">
+    <!-- Latest Orders -->
+    <div class="col-12 col-xl-8">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold">Latest Orders</h6>
+                <a href="#" class="btn btn-sm btn-light">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle" style="min-width: 600px;">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th class="pe-4 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4 fw-semibold text-primary">#ORD-7345</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Alex+M&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                        <div>
+                                            <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">Alex Morgan</span>
+                                            <span class="text-muted" style="font-size: 0.75rem;">alex@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted" style="font-size: 0.85rem;">Oct 24, 2023</td>
+                                <td class="fw-semibold">$2,450.00</td>
+                                <td><span class="badge badge-soft-success rounded-pill px-3">Completed</span></td>
+                                <td class="pe-4 text-end">
+                                    <button class="btn btn-sm btn-icon btn-light" data-bs-toggle="tooltip" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-semibold text-primary">#ORD-7344</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Sarah+S&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                        <div>
+                                            <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">Sarah Smith</span>
+                                            <span class="text-muted" style="font-size: 0.75rem;">sarah@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted" style="font-size: 0.85rem;">Oct 24, 2023</td>
+                                <td class="fw-semibold">$1,299.00</td>
+                                <td><span class="badge badge-soft-primary rounded-pill px-3">Processing</span></td>
+                                <td class="pe-4 text-end">
+                                    <button class="btn btn-sm btn-icon btn-light"><i class="fa-solid fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-semibold text-primary">#ORD-7343</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Mike+J&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                        <div>
+                                            <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">Mike Johnson</span>
+                                            <span class="text-muted" style="font-size: 0.75rem;">mike@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted" style="font-size: 0.85rem;">Oct 23, 2023</td>
+                                <td class="fw-semibold">$85.00</td>
+                                <td><span class="badge badge-soft-warning rounded-pill px-3">Pending</span></td>
+                                <td class="pe-4 text-end">
+                                    <button class="btn btn-sm btn-icon btn-light"><i class="fa-solid fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-semibold text-primary">#ORD-7342</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Emily+B&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                        <div>
+                                            <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">Emily Brown</span>
+                                            <span class="text-muted" style="font-size: 0.75rem;">emily@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted" style="font-size: 0.85rem;">Oct 23, 2023</td>
+                                <td class="fw-semibold">$450.00</td>
+                                <td><span class="badge badge-soft-danger rounded-pill px-3">Cancelled</span></td>
+                                <td class="pe-4 text-end">
+                                    <button class="btn btn-sm btn-icon btn-light"><i class="fa-solid fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="col-12 col-xl-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold">Recent Activity</h6>
+            </div>
+            <div class="card-body">
+                <div class="position-relative">
+                    <!-- Timeline Line -->
+                    <div class="position-absolute h-100 bg-light" style="width: 2px; left: 15px; top: 0;"></div>
+                    
+                    <div class="d-flex mb-4 position-relative">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 z-1 border border-3 border-white" style="width: 32px; height: 32px; color: white; font-size: 0.75rem;">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </div>
+                        <div class="ms-3 pt-1">
+                            <h6 class="mb-1" style="font-size: 0.9rem;">New Order #ORD-7345</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">Alex Morgan purchased iPhone 14 Pro</p>
+                            <span class="text-muted" style="font-size: 0.75rem;">12 mins ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4 position-relative">
+                        <div class="bg-success rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 z-1 border border-3 border-white" style="width: 32px; height: 32px; color: white; font-size: 0.75rem;">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <div class="ms-3 pt-1">
+                            <h6 class="mb-1" style="font-size: 0.9rem;">New User Registration</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">Emily Clark signed up.</p>
+                            <span class="text-muted" style="font-size: 0.75rem;">2 hours ago</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4 position-relative">
+                        <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 z-1 border border-3 border-white" style="width: 32px; height: 32px; color: white; font-size: 0.75rem;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="ms-3 pt-1">
+                            <h6 class="mb-1" style="font-size: 0.9rem;">Low Stock Warning</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">MacBook Air M2 is low on stock (2 items left).</p>
+                            <span class="text-muted" style="font-size: 0.75rem;">5 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex position-relative">
+                        <div class="bg-info rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 z-1 border border-3 border-white" style="width: 32px; height: 32px; color: white; font-size: 0.75rem;">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div class="ms-3 pt-1">
+                            <h6 class="mb-1" style="font-size: 0.9rem;">Product Updated</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">AirPods Pro pricing updated.</p>
+                            <span class="text-muted" style="font-size: 0.75rem;">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='admin/js/dashboard.js') }}"></script>
+{% endblock %}

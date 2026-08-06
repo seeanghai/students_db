@@ -1,0 +1,291 @@
+{% extends "admin/shared/master.html" %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Orders</h4>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard_full') }}" class="text-decoration-none">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Orders</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0">
+        <button class="btn btn-outline-success btn-sm"><i class="fa-solid fa-file-excel me-1"></i> Export Excel</button>
+        <button class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-file-pdf me-1"></i> Export PDF</button>
+    </div>
+</div>
+
+<!-- Order Status Filters -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card h-100 border-0 shadow-sm cursor-pointer border-bottom border-primary border-3" onclick="filterOrders('All')">
+            <div class="card-body text-center p-3">
+                <h3 class="mb-1 fw-bold">1,284</h3>
+                <span class="text-muted small text-uppercase fw-semibold">All Orders</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card h-100 border-0 shadow-sm cursor-pointer" onclick="filterOrders('Pending')">
+            <div class="card-body text-center p-3">
+                <h3 class="mb-1 fw-bold text-warning">45</h3>
+                <span class="text-muted small text-uppercase fw-semibold">Pending</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card h-100 border-0 shadow-sm cursor-pointer" onclick="filterOrders('Processing')">
+            <div class="card-body text-center p-3">
+                <h3 class="mb-1 fw-bold text-primary">12</h3>
+                <span class="text-muted small text-uppercase fw-semibold">Processing</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card h-100 border-0 shadow-sm cursor-pointer" onclick="filterOrders('Shipping')">
+            <div class="card-body text-center p-3">
+                <h3 class="mb-1 fw-bold text-info">28</h3>
+                <span class="text-muted small text-uppercase fw-semibold">Shipping</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card h-100 border-0 shadow-sm cursor-pointer" onclick="filterOrders('Completed')">
+            <div class="card-body text-center p-3">
+                <h3 class="mb-1 fw-bold text-success">1,189</h3>
+                <span class="text-muted small text-uppercase fw-semibold">Completed</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card h-100 border-0 shadow-sm cursor-pointer" onclick="filterOrders('Cancelled')">
+            <div class="card-body text-center p-3">
+                <h3 class="mb-1 fw-bold text-danger">10</h3>
+                <span class="text-muted small text-uppercase fw-semibold">Cancelled</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="ordersTable" class="table table-hover align-middle w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 40px;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="selectAllOrders">
+                            </div>
+                        </th>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="form-check"><input class="form-check-input row-checkbox" type="checkbox" value="ORD-001"></div>
+                        </td>
+                        <td><a href="#" class="fw-bold text-primary text-decoration-none view-order" data-id="ORD-001">#ORD-001</a></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                <div>
+                                    <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">John Doe</span>
+                                    <span class="text-muted" style="font-size: 0.75rem;">john@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Oct 24, 2023 <small class="text-muted d-block">10:45 AM</small></td>
+                        <td class="fw-semibold">$1,099.00</td>
+                        <td><span class="badge bg-light text-dark border"><i class="fa-brands fa-cc-visa text-primary me-1"></i> Visa</span></td>
+                        <td><span class="badge badge-soft-success rounded-pill px-3">Completed</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-icon btn-light view-order" data-bs-toggle="tooltip" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn btn-sm btn-icon btn-light" data-bs-toggle="tooltip" title="Print Invoice"><i class="fa-solid fa-print"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-check"><input class="form-check-input row-checkbox" type="checkbox" value="ORD-002"></div>
+                        </td>
+                        <td><a href="#" class="fw-bold text-primary text-decoration-none view-order" data-id="ORD-002">#ORD-002</a></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+Smith&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                <div>
+                                    <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">Sarah Smith</span>
+                                    <span class="text-muted" style="font-size: 0.75rem;">sarah@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Oct 24, 2023 <small class="text-muted d-block">09:30 AM</small></td>
+                        <td class="fw-semibold">$1,299.00</td>
+                        <td><span class="badge bg-light text-dark border"><i class="fa-brands fa-paypal text-info me-1"></i> PayPal</span></td>
+                        <td><span class="badge badge-soft-primary rounded-pill px-3">Processing</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-icon btn-light view-order" data-bs-toggle="tooltip" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn btn-sm btn-icon btn-light" data-bs-toggle="tooltip" title="Print Invoice"><i class="fa-solid fa-print"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-check"><input class="form-check-input row-checkbox" type="checkbox" value="ORD-003"></div>
+                        </td>
+                        <td><a href="#" class="fw-bold text-primary text-decoration-none view-order" data-id="ORD-003">#ORD-003</a></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=random" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                                <div>
+                                    <span class="d-block fw-semibold text-dark" style="font-size: 0.85rem;">Mike Johnson</span>
+                                    <span class="text-muted" style="font-size: 0.75rem;">mike@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Oct 23, 2023 <small class="text-muted d-block">04:15 PM</small></td>
+                        <td class="fw-semibold">$249.00</td>
+                        <td><span class="badge bg-light text-dark border"><i class="fa-brands fa-cc-mastercard text-danger me-1"></i> Mastercard</span></td>
+                        <td><span class="badge badge-soft-warning rounded-pill px-3">Pending</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-icon btn-light view-order" data-bs-toggle="tooltip" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn btn-sm btn-icon btn-light" data-bs-toggle="tooltip" title="Print Invoice"><i class="fa-solid fa-print"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Order Details Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-bottom pb-3">
+                <div>
+                    <h5 class="modal-title fw-bold mb-1" id="orderModalTitle">Order Details</h5>
+                    <span class="text-muted small" id="orderModalDate">Oct 24, 2023 at 10:45 AM</span>
+                </div>
+                <div class="ms-auto me-3">
+                    <select class="form-select form-select-sm fw-semibold" id="orderStatusSelect">
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Shipping">Shipping</option>
+                        <option value="Completed" selected>Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-light p-4">
+                <div class="row g-4">
+                    <!-- Customer Info -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-3 text-uppercase small text-muted">Customer Details</h6>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" class="rounded-circle me-3" width="48" height="48" alt="Avatar">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">John Doe</h6>
+                                        <span class="text-muted small">Customer since 2022</span>
+                                    </div>
+                                </div>
+                                <div class="small text-dark mb-1"><i class="fa-regular fa-envelope text-muted w-20px text-center me-1"></i> john@example.com</div>
+                                <div class="small text-dark mb-1"><i class="fa-solid fa-phone text-muted w-20px text-center me-1"></i> +1 (555) 123-4567</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Shipping Info -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-3 text-uppercase small text-muted">Shipping Address</h6>
+                                <address class="small text-dark mb-0 lh-lg">
+                                    <strong>John Doe</strong><br>
+                                    1234 Main Street, Apt 4B<br>
+                                    New York, NY 10001<br>
+                                    United States
+                                </address>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Items -->
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table mb-0 align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="ps-4">Product</th>
+                                                <th>Price</th>
+                                                <th>Qty</th>
+                                                <th class="text-end pe-4">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="ps-4">
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://via.placeholder.com/40" class="rounded me-3" alt="Product">
+                                                        <div>
+                                                            <h6 class="mb-0 fw-bold" style="font-size: 0.9rem;">iPhone 14 Pro Max</h6>
+                                                            <span class="text-muted small">Space Black, 128GB</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>$1,099.00</td>
+                                                <td>1</td>
+                                                <td class="text-end pe-4 fw-semibold">$1,099.00</td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot class="border-top">
+                                            <tr>
+                                                <td colspan="3" class="text-end text-muted small pb-1 pt-3">Subtotal:</td>
+                                                <td class="text-end pe-4 pb-1 pt-3">$1,099.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="3" class="text-end text-muted small py-1">Shipping:</td>
+                                                <td class="text-end pe-4 py-1">Free</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="3" class="text-end text-muted small py-1">Tax (0%):</td>
+                                                <td class="text-end pe-4 py-1">$0.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="3" class="text-end fw-bold pt-2 pb-3">Total:</td>
+                                                <td class="text-end pe-4 fw-bold fs-5 text-primary pt-2 pb-3">$1,099.00</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0 pt-3">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-outline-secondary"><i class="fa-solid fa-print me-1"></i> Print Invoice</button>
+                <button type="button" class="btn btn-primary" id="btnUpdateStatus">Update Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='admin/js/orders.js') }}"></script>
+{% endblock %}

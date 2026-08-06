@@ -1,0 +1,348 @@
+/* 
+ * Premium Cinematic Login Animations
+ */
+
+ @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+ :root {
+     --bg-light-1: #ffffff;
+     --bg-light-2: #f8fafc;
+     --bg-dark-1: #0f172a;
+     --bg-dark-2: #1e293b;
+     --primary: #4361ee;
+     --primary-glow: rgba(67, 97, 238, 0.4);
+     --secondary: #3b82f6;
+     --accent: #8b5cf6;
+     --glass-bg: rgba(255, 255, 255, 0.7);
+     --glass-border: rgba(255, 255, 255, 0.4);
+     --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+     
+     /* Dark Mode Specifics */
+     --glass-bg-dark: rgba(30, 41, 59, 0.7);
+     --glass-border-dark: rgba(255, 255, 255, 0.1);
+     --glass-shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+ }
+ 
+ body {
+     margin: 0;
+     padding: 0;
+     font-family: 'Plus Jakarta Sans', sans-serif;
+     overflow: hidden; /* Prevent scrolling during animation */
+     background-color: var(--bg-light-1);
+     transition: background-color 0.6s ease;
+ }
+ 
+ body.dark-mode {
+     background-color: var(--bg-dark-1);
+ }
+ 
+ /* 1. Background Gradient Loop */
+ .bg-gradient-anim {
+     position: absolute;
+     top: -50%;
+     left: -50%;
+     width: 200%;
+     height: 200%;
+     background: linear-gradient(
+         45deg, 
+         rgba(67, 97, 238, 0.1), 
+         rgba(139, 92, 246, 0.1), 
+         rgba(16, 185, 129, 0.05),
+         rgba(67, 97, 238, 0.1)
+     );
+     background-size: 400% 400%;
+     animation: gradientMove 15s linear infinite;
+     z-index: 1;
+ }
+ 
+ body.dark-mode .bg-gradient-anim {
+     background: linear-gradient(
+         45deg, 
+         rgba(59, 130, 246, 0.15), 
+         rgba(139, 92, 246, 0.15), 
+         rgba(15, 23, 42, 1),
+         rgba(59, 130, 246, 0.15)
+     );
+     background-size: 400% 400%;
+ }
+ 
+ @keyframes gradientMove {
+     0% { background-position: 0% 0%; }
+     25% { background-position: 100% 0%; }
+     50% { background-position: 100% 100%; }
+     75% { background-position: 0% 100%; }
+     100% { background-position: 0% 0%; }
+ }
+ 
+ /* 5. Background Wave Animation */
+ .wave-container {
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     height: 30vh;
+     overflow: hidden;
+     z-index: 2;
+     opacity: 0.5;
+ }
+ 
+ .wave {
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 200%;
+     height: 100%;
+     background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%234361ee" fill-opacity="0.1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+     background-size: 50% 100%;
+     animation: waveLoop 20s linear infinite;
+ }
+ 
+ .wave:nth-child(2) {
+     bottom: -20px;
+     opacity: 0.7;
+     animation: waveLoop 15s linear infinite reverse;
+ }
+ 
+ @keyframes waveLoop {
+     0% { transform: translateX(0); }
+     50% { transform: translateX(-25%); }
+     100% { transform: translateX(0); }
+ }
+ 
+ /* Particles Container */
+ #particles-js {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     z-index: 3;
+ }
+ 
+ /* 7. Mouse Glow */
+ .mouse-glow {
+     position: absolute;
+     width: 300px;
+     height: 300px;
+     background: radial-gradient(circle, rgba(67, 97, 238, 0.15) 0%, rgba(255,255,255,0) 70%);
+     border-radius: 50%;
+     transform: translate(-50%, -50%);
+     pointer-events: none;
+     z-index: 4;
+     opacity: 0;
+     transition: opacity 0.3s ease;
+ }
+ body.dark-mode .mouse-glow {
+     background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(0,0,0,0) 70%);
+ }
+ 
+ /* 14. Floating Light */
+ .floating-light {
+     position: absolute;
+     width: 40vw;
+     height: 40vw;
+     background: radial-gradient(circle, rgba(67, 97, 238, 0.05) 0%, rgba(255,255,255,0) 70%);
+     border-radius: 50%;
+     z-index: 1;
+     animation: floatLight 20s ease-in-out infinite;
+     pointer-events: none;
+ }
+ 
+ @keyframes floatLight {
+     0% { top: -10%; left: -10%; }
+     33% { top: 50%; left: 80%; }
+     66% { top: 80%; left: 20%; }
+     100% { top: -10%; left: -10%; }
+ }
+ 
+ /* Glass Card */
+ .login-wrapper {
+     position: relative;
+     z-index: 10;
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+ }
+ 
+ .glass-card {
+     background: var(--glass-bg);
+     backdrop-filter: blur(16px);
+     -webkit-backdrop-filter: blur(16px);
+     border: 1px solid var(--glass-border);
+     box-shadow: var(--glass-shadow);
+     border-radius: 24px;
+     padding: 3rem;
+     width: 100%;
+     max-width: 450px;
+     position: relative;
+ }
+ 
+ /* Glass Card Reflection */
+ .glass-card::after {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 50%;
+     height: 100%;
+     background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+     transform: skewX(-20deg);
+     animation: glassReflection 8s infinite;
+     pointer-events: none;
+     border-radius: 24px;
+ }
+ 
+ @keyframes glassReflection {
+     0%, 50% { left: -100%; }
+     100% { left: 200%; }
+ }
+ 
+ body.dark-mode .glass-card {
+     background: var(--glass-bg-dark);
+     border-color: var(--glass-border-dark);
+     box-shadow: var(--glass-shadow-dark);
+     color: #f8fafc;
+ }
+ 
+ /* Dark Mode Toggle Hover */
+ #darkModeToggle {
+     transition: all 0.5s ease;
+ }
+ #darkModeToggle:hover {
+     transform: rotate(180deg) scale(1.1);
+     filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+     color: var(--primary) !important;
+ }
+ 
+ /* Removed Text and Logo Animations */
+ 
+ /* 8. Input Focus Animation */
+ .form-control-glass {
+     height: 60px;
+     background: rgba(255, 255, 255, 0.5);
+     border: 1px solid rgba(0,0,0,0.1);
+     border-radius: 18px;
+     padding: 0.75rem 1.25rem;
+     padding-left: 64px;
+     transition: all 0.4s ease;
+     color: var(--text-dark);
+ }
+ body.dark-mode .form-control-glass {
+     background: rgba(0, 0, 0, 0.2);
+     border-color: rgba(255,255,255,0.1);
+     color: #f8fafc;
+ }
+ .form-control-glass:focus {
+     background: rgba(255, 255, 255, 0.9);
+     border-color: var(--primary);
+     box-shadow: 0 0 0 4px var(--primary-glow);
+     outline: none;
+ }
+ body.dark-mode .form-control-glass:focus {
+     background: rgba(30, 41, 59, 0.9);
+ }
+ 
+ .input-icon {
+     position: absolute;
+     left: 20px;
+     top: 50%;
+     transform: translateY(-50%);
+     width: 24px;
+     height: 24px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #94A3B8;
+     font-size: 20px;
+     pointer-events: none;
+     transition: color .25s ease;
+ }
+ .form-control-glass:focus + .input-icon,
+ .position-relative:focus-within .input-icon,
+ .form-control-glass:focus ~ .input-icon {
+     color: var(--primary);
+     filter: drop-shadow(0 0 5px var(--primary-glow));
+ }
+ 
+ /* 9 & 10. Button Hover & Click */
+ .btn-luxury {
+     background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+     background-size: 200% auto;
+     border: none;
+     border-radius: 12px;
+     color: white;
+     padding: 0.75rem 1.5rem;
+     font-weight: 600;
+     position: relative;
+     overflow: hidden;
+     transition: all 0.3s ease;
+     z-index: 1;
+     animation: btnGradientIdle 3s linear infinite;
+     box-shadow: 0 0 10px rgba(67, 97, 238, 0.2);
+ }
+ 
+ @keyframes btnGradientIdle {
+     0% { background-position: 0% center; box-shadow: 0 0 10px rgba(67, 97, 238, 0.2); }
+     50% { background-position: 100% center; box-shadow: 0 0 15px rgba(67, 97, 238, 0.4); }
+     100% { background-position: 0% center; box-shadow: 0 0 10px rgba(67, 97, 238, 0.2); }
+ }
+ 
+ .btn-luxury:hover {
+     transform: scale(1.03);
+     box-shadow: 0 10px 25px var(--primary-glow) !important;
+     filter: brightness(1.1);
+ }
+ .btn-luxury:active {
+     transform: scale(0.97);
+ }
+ 
+ /* 13. Social Icons */
+ .social-btn {
+     width: 45px;
+     height: 45px;
+     border-radius: 12px;
+     background: rgba(255,255,255,0.5);
+     border: 1px solid rgba(0,0,0,0.1);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #475569;
+     text-decoration: none;
+     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+ }
+ body.dark-mode .social-btn {
+     background: rgba(0,0,0,0.2);
+     border-color: rgba(255,255,255,0.1);
+     color: #e2e8f0;
+ }
+ .social-btn:hover {
+     transform: translateY(-6px) rotate(5deg);
+     box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+     color: var(--primary);
+     border-color: var(--primary);
+ }
+ body.dark-mode .social-btn:hover {
+     box-shadow: 0 8px 15px rgba(255,255,255,0.15);
+ }
+ 
+ /* Lottie Container */
+ #lottie-success {
+     width: 120px;
+     height: 120px;
+     margin: 0 auto;
+     display: none;
+ }
+ 
+ /* 17. Error Shake */
+ .shake-error {
+     animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+     border-color: var(--danger-color, #ef4444) !important;
+     box-shadow: 0 0 10px rgba(239, 68, 68, 0.5) !important;
+ }
+ @keyframes shake {
+     10%, 90% { transform: translate3d(-1px, 0, 0); }
+     20%, 80% { transform: translate3d(2px, 0, 0); }
+     30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+     40%, 60% { transform: translate3d(4px, 0, 0); }
+ }

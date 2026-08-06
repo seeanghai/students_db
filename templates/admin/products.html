@@ -1,0 +1,211 @@
+{% extends "admin/shared/master.html" %}
+
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Products</h4>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard_full') }}" class="text-decoration-none text-muted">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Products</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0">
+        <button class="btn btn-outline-danger btn-sm" id="btnBulkDelete" disabled><i class="fa-solid fa-trash me-1"></i> Bulk Delete</button>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#productModal" id="btnAddProduct">
+            <i class="fa-solid fa-plus me-1"></i> Add Product
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="productsTable" class="table table-hover align-middle w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 40px;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="selectAll">
+                            </div>
+                        </th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Sample Data - Normally populated via Jinja loop or AJAX -->
+                    <tr>
+                        <td>
+                            <div class="form-check">
+                                <input class="form-check-input row-checkbox" type="checkbox" value="1">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/48" class="rounded me-3" alt="Product Image">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">iPhone 14 Pro Max</h6>
+                                    <small class="text-muted">Apple</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>IP14-PRO-128</td>
+                        <td>Electronics</td>
+                        <td class="fw-semibold">$1,099.00</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="progress flex-grow-1" style="height: 6px;">
+                                    <div class="progress-bar bg-success" style="width: 80%"></div>
+                                </div>
+                                <small>45</small>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-soft-success rounded-pill px-3">Active</span></td>
+                        <td class="text-end">
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-icon btn-light hide-arrow dropdown-toggle" data-bs-toggle="dropdown">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-eye me-2 text-muted"></i> View</a></li>
+                                    <li><a class="dropdown-item edit-product" href="#" data-id="1"><i class="fa-solid fa-pen me-2 text-muted"></i> Edit</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger delete-product" href="#" data-id="1"><i class="fa-solid fa-trash me-2"></i> Delete</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div class="form-check">
+                                <input class="form-check-input row-checkbox" type="checkbox" value="2">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/48" class="rounded me-3" alt="Product Image">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">MacBook Air M2</h6>
+                                    <small class="text-muted">Apple</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>MBA-M2-256</td>
+                        <td>Computers</td>
+                        <td class="fw-semibold">$1,199.00</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="progress flex-grow-1" style="height: 6px;">
+                                    <div class="progress-bar bg-warning" style="width: 15%"></div>
+                                </div>
+                                <small class="text-warning fw-bold">2</small>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-soft-warning rounded-pill px-3">Low Stock</span></td>
+                        <td class="text-end">
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-icon btn-light hide-arrow dropdown-toggle" data-bs-toggle="dropdown">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-eye me-2 text-muted"></i> View</a></li>
+                                    <li><a class="dropdown-item edit-product" href="#" data-id="2"><i class="fa-solid fa-pen me-2 text-muted"></i> Edit</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger delete-product" href="#" data-id="2"><i class="fa-solid fa-trash me-2"></i> Delete</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Product Add/Edit Modal -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="modalTitle">Add New Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="text-center mb-3">
+                                <img src="https://via.placeholder.com/150" class="rounded border" id="imagePreview" alt="Preview" style="width: 120px; height: 120px; object-fit: cover;">
+                                <div class="mt-2">
+                                    <label for="productImage" class="btn btn-sm btn-outline-primary">Upload Image</label>
+                                    <input type="file" id="productImage" class="d-none" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" class="form-control" required placeholder="e.g. Nike Air Max">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">SKU</label>
+                            <input type="text" class="form-control" required placeholder="e.g. NK-AM-01">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" required>
+                                <option value="">Select Category</option>
+                                <option>Electronics</option>
+                                <option>Clothing</option>
+                                <option>Home & Garden</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Brand</label>
+                            <input type="text" class="form-control" placeholder="e.g. Nike">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Price ($)</label>
+                            <input type="number" step="0.01" class="form-control" required placeholder="0.00">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-control" required placeholder="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option value="1">Active</option>
+                                <option value="0">Draft</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Product details..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnSaveProduct">Save Product</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='admin/js/products.js') }}"></script>
+{% endblock %}

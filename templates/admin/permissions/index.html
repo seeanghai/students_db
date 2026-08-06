@@ -1,0 +1,63 @@
+{% extends "admin/shared/master.html" %}
+
+{% block title %}Permission Matrix | Enterprise Admin{% endblock %}
+
+{% block content %}
+<!-- Authorization Check -->
+<script>
+    if (localStorage.getItem('userRole') !== 'super_admin') {
+        window.location.href = "{{ url_for('admin_dashboard_full') }}";
+    }
+</script>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Permission Matrix</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard_full') }}" class="text-decoration-none">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('admin_user_list') }}" class="text-decoration-none">Users</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Permissions</li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+        <select class="form-select border-0 shadow-sm rounded-3" style="width: 250px;" id="roleSelectDropdown">
+            <option value="Manager">Editing Role: Manager</option>
+            <option value="User">Editing Role: Standard User</option>
+            <!-- Super Admin is inherently allowed all, no need to edit -->
+        </select>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="permissionsTable">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4 py-3 border-bottom-0">Module</th>
+                        <th class="text-center py-3 border-bottom-0">View</th>
+                        <th class="text-center py-3 border-bottom-0">Create</th>
+                        <th class="text-center py-3 border-bottom-0">Edit</th>
+                        <th class="text-center py-3 border-bottom-0">Delete</th>
+                        <th class="text-center py-3 border-bottom-0 pe-4">Export</th>
+                    </tr>
+                </thead>
+                <tbody id="permissionsTableBody">
+                    <!-- Data populated by JS based on selected role -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white border-top-0 p-4 text-end rounded-bottom-4">
+        <button class="btn btn-light px-4 me-2">Discard Changes</button>
+        <button class="btn btn-primary px-4" onclick="savePermissions()"><i class="fa-solid fa-check me-2"></i> Save Matrix</button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='admin/js/roles.js') }}"></script>
+{% endblock %}

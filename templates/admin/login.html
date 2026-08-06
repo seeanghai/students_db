@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login | Enterprise Admin</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS (Contains CSS Keyframes and Glassmorphism) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/login.css') }}">
+</head>
+<body>
+
+    <!-- LAYER 1: Background Gradient Loop -->
+    <div class="bg-gradient-anim"></div>
+    
+    <!-- LAYER 2: Ambient Lighting (Optional, can just use gradient) -->
+    
+    <!-- LAYER 3: Particles Canvas -->
+    <div id="particles-js"></div>
+    
+    <!-- LAYER 4: SVG Wave Animations -->
+    <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    
+    <!-- LAYER 5: Floating Light & Decorative Circles -->
+    <div class="floating-light"></div>
+    <div class="mouse-glow"></div>
+    
+    <div class="position-absolute deco-circle" style="top: 15%; left: 10%; width: 50px; height: 50px; background: linear-gradient(45deg, var(--primary), var(--accent)); border-radius: 50%; opacity: 0.5; filter: blur(2px);"></div>
+    <div class="position-absolute deco-circle" style="bottom: 25%; right: 15%; width: 100px; height: 100px; background: linear-gradient(45deg, var(--accent), var(--primary)); border-radius: 50%; opacity: 0.3; filter: blur(5px);"></div>
+    <div class="position-absolute deco-circle" style="top: 40%; right: 8%; width: 30px; height: 30px; background: var(--secondary); border-radius: 50%; opacity: 0.6;"></div>
+
+    <!-- LAYER 6: Glass Card -->
+    <div class="login-wrapper">
+        <div class="glass-card text-center">
+            
+            <!-- Dark Mode Toggle (Absolute top right of card) -->
+            <button class="btn btn-icon position-absolute top-0 end-0 m-3 text-muted" id="darkModeToggle" title="Toggle Dark Mode" style="z-index: 100;">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Lottie Success Container (Hidden initially) -->
+            <div id="lottie-success"></div>
+
+            <!-- Main Form Content -->
+            <div id="form-content">
+                <div class="mb-4">
+                    <div class="mb-2">
+                        <i class="fa-solid fa-shield-halved text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark">Welcome Back</h3>
+                    <p class="text-muted mb-0">Enter your credentials to access the dashboard.</p>
+                </div>
+
+                <form id="loginForm" action="{{ url_for('admin_dashboard') }}" method="POST">
+                    
+                    <!-- Flash Messages (if any) -->
+                    {% if error %}
+                    <div class="alert alert-danger alert-dismissible fade show text-start py-2 px-3 small rounded-3" role="alert">
+                        <i class="fa-solid fa-circle-exclamation me-1"></i> {{ error }}
+                        <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3 text-start">
+                        <label for="username" class="form-label small fw-semibold text-muted ms-1 mb-1">Username</label>
+                        <div class="position-relative">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" class="form-control form-control-glass w-100" id="username" name="username" placeholder="e.g. admin" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="mb-4 text-start">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="password" class="form-label small fw-semibold text-muted ms-1 mb-0">Password</label>
+                            <a href="#" class="small text-decoration-none text-primary">Forgot Password?</a>
+                        </div>
+                        <div class="position-relative">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" class="form-control form-control-glass w-100" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-luxury w-100 mb-4" id="btnSubmit">
+                        <span id="btnText">Secure Login <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                        <span id="btnSpinner" class="d-none">
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> <span class="spinner-text">Authenticating...</span>
+                        </span>
+                    </button>
+
+                    <div class="d-flex align-items-center justify-content-center mb-4">
+                        <hr class="flex-grow-1 border-secondary opacity-25">
+                        <span class="mx-3 text-muted small text-uppercase fw-semibold">Or connect with</span>
+                        <hr class="flex-grow-1 border-secondary opacity-25">
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#" class="social-btn"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-microsoft"></i></a>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+        
+        <!-- Floating Illustration (Background decoration) -->
+        <div class="position-absolute floating-illustration d-none d-lg-block" style="right: 5%; bottom: 10%; z-index: 5; opacity: 0.8; width: 400px; pointer-events: none;">
+            <!-- Simple SVG placeholder for illustration -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#4361ee" d="M42.7,-73.4C55.9,-67.2,67.6,-56.3,76.6,-43.3C85.5,-30.2,91.8,-15.1,90.9,-0.5C89.9,14.1,81.8,28.2,72.7,40.7C63.5,53.2,53.3,64.2,40.6,71.1C27.9,78,14,80.9,0.1,80.7C-13.8,80.5,-27.6,77.3,-40.4,70.5C-53.1,63.7,-64.8,53.4,-72.7,40.9C-80.5,28.4,-84.5,14.2,-83.4,0.6C-82.3,-13,-76,-26,-68.3,-38.5C-60.5,-51.1,-51.2,-63.1,-38.9,-69.9C-26.6,-76.8,-13.3,-78.4,1,-80.1C15.3,-81.9,30.6,-83.9,42.7,-73.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Animation Libraries -->
+    <!-- GSAP for core timelines -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Particles.js for background floating dots -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Lottie Web for the success checkmark -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+    <!-- Custom Animation Logic -->
+    <script src="{{ url_for('static', filename='admin/js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='admin/js/login.js') }}"></script>
+    
+    <!-- Simple Dark Mode inline script to prevent flash -->
+    <script>
+        if (localStorage.getItem('adminDarkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            const toggle = document.getElementById('darkModeToggle');
+            if(toggle) toggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/style.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="sidebar-brand">
+            <i class="fa-solid fa-shop"></i> StoreAdmin
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fa-solid fa-box-open"></i> Products</a></li>
+            <li><a href="#"><i class="fa-solid fa-tags"></i> Categories</a></li>
+            <li><a href="#"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+            <li><a href="#"><i class="fa-solid fa-users"></i> Customers</a></li>
+            <li><a href="#"><i class="fa-solid fa-warehouse"></i> Inventory</a></li>
+            <li><a href="#"><i class="fa-solid fa-star"></i> Reviews</a></li>
+            <li><a href="#"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="#"><i class="fa-solid fa-ticket"></i> Coupons</a></li>
+            <li><a href="#"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+            <hr class="my-2 opacity-10">
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a href="#"><i class="fa-solid fa-user"></i> Profile</a></li>
+            <li><a href="#" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <div class="nav-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="search-bar d-none d-sm-block">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="darkModeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="nav-icon-btn msg-btn">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span class="badge-dot"></span>
+                </button>
+                <button class="nav-icon-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-dot"></span>
+                </button>
+                
+                <div class="dropdown profile-dropdown">
+                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="User" class="avatar">
+                        <div class="d-none d-md-block text-start" style="line-height: 1.2;">
+                            <span class="d-block fw-bold" style="font-size: 0.85rem; color: var(--text-dark);">Admin User</span>
+                            <span class="d-block" style="font-size: 0.75rem; color: var(--text-light);">Super Admin</span>
+                        </div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fa-regular fa-user"></i> My Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <main class="page-content">
+            <h1 class="page-title">Dashboard Overview</h1>
+
+            <!-- Statistics Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="custom-card stat-card">
+                        <div class="stat-indicator up">
+                            <i class="fa-solid fa-arrow-trend-up"></i> 12.5%
+                        </div>
+                        <div class="stat-icon bg-light-primary">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-value">$84,592</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="custom-card stat-card">
+                        <div class="stat-indicator up">
+                            <i class="fa-solid fa-arrow-trend-up"></i> 8.2%
+                        </div>
+                        <div class="stat-icon bg-light-success">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <div class="stat-value">3,492</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="custom-card stat-card">
+                        <div class="stat-indicator down">
+                            <i class="fa-solid fa-arrow-trend-down"></i> 2.1%
+                        </div>
+                        <div class="stat-icon bg-light-info">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-value">12,849</div>
+                        <div class="stat-label">Total Customers</div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="custom-card stat-card">
+                        <div class="stat-icon bg-light-warning">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div class="stat-value">145</div>
+                        <div class="stat-label">Pending Orders</div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="custom-card stat-card">
+                        <div class="stat-indicator up">
+                            <i class="fa-solid fa-arrow-trend-up"></i> 5.4%
+                        </div>
+                        <div class="stat-icon bg-light-danger">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div class="stat-value">892</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="custom-card stat-card">
+                        <div class="stat-indicator up">
+                            <i class="fa-solid fa-arrow-trend-up"></i> 15.3%
+                        </div>
+                        <div class="stat-icon bg-light-secondary">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="stat-value">$12,450</div>
+                        <div class="stat-label">Monthly Sales</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-xl-8">
+                    <div class="custom-card">
+                        <div class="card-header-custom">
+                            <h5 class="card-title">Revenue Analytics</h5>
+                            <button class="btn btn-sm btn-light"><i class="fa-solid fa-download"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <div class="chart-container">
+                                <div><i class="fa-solid fa-chart-area fa-3x mb-3 d-block text-center text-muted opacity-50"></i> Chart Placeholder (Revenue)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-xl-4">
+                    <div class="custom-card">
+                        <div class="card-header-custom">
+                            <h5 class="card-title">Sales Overview</h5>
+                        </div>
+                        <div class="p-4">
+                            <div class="chart-container" style="height: 300px;">
+                                <div><i class="fa-solid fa-chart-pie fa-3x mb-3 d-block text-center text-muted opacity-50"></i> Chart Placeholder</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table and Customers row -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-xl-8">
+                    <div class="custom-card">
+                        <div class="card-header-custom">
+                            <h5 class="card-title">Recent Orders</h5>
+                            <a href="#" class="btn btn-sm btn-primary">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table custom-table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-001</td>
+                                        <td>John Doe</td>
+                                        <td>iPhone 14 Pro Max</td>
+                                        <td>Oct 24, 2023</td>
+                                        <td>$1,099.00</td>
+                                        <td><span class="badge-status status-completed">Completed</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i class="fa-solid fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-002</td>
+                                        <td>Sarah Smith</td>
+                                        <td>MacBook Air M2</td>
+                                        <td>Oct 24, 2023</td>
+                                        <td>$1,299.00</td>
+                                        <td><span class="badge-status status-processing">Processing</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i class="fa-solid fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-003</td>
+                                        <td>Mike Johnson</td>
+                                        <td>AirPods Pro</td>
+                                        <td>Oct 23, 2023</td>
+                                        <td>$249.00</td>
+                                        <td><span class="badge-status status-pending">Pending</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i class="fa-solid fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-004</td>
+                                        <td>Emily Brown</td>
+                                        <td>iPad Pro 11"</td>
+                                        <td>Oct 23, 2023</td>
+                                        <td>$799.00</td>
+                                        <td><span class="badge-status status-cancelled">Cancelled</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i class="fa-solid fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">#ORD-005</td>
+                                        <td>David Wilson</td>
+                                        <td>Apple Watch S8</td>
+                                        <td>Oct 22, 2023</td>
+                                        <td>$399.00</td>
+                                        <td><span class="badge-status status-completed">Completed</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i class="fa-solid fa-eye"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-4">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="custom-card">
+                                <div class="card-header-custom">
+                                    <h5 class="card-title">Latest Customers</h5>
+                                </div>
+                                <div class="p-0">
+                                    <div class="customer-item">
+                                        <img src="https://ui-avatars.com/api/?name=Alex+Morgan&background=random" alt="Alex" class="customer-avatar">
+                                        <div class="customer-info">
+                                            <h6 class="customer-name">Alex Morgan</h6>
+                                            <p class="customer-email">alex.m@example.com</p>
+                                        </div>
+                                        <span class="badge-status status-completed">Active</span>
+                                    </div>
+                                    <div class="customer-item">
+                                        <img src="https://ui-avatars.com/api/?name=Chris+Evans&background=random" alt="Chris" class="customer-avatar">
+                                        <div class="customer-info">
+                                            <h6 class="customer-name">Chris Evans</h6>
+                                            <p class="customer-email">chris.e@example.com</p>
+                                        </div>
+                                        <span class="badge-status status-completed">Active</span>
+                                    </div>
+                                    <div class="customer-item">
+                                        <img src="https://ui-avatars.com/api/?name=Emma+Watson&background=random" alt="Emma" class="customer-avatar">
+                                        <div class="customer-info">
+                                            <h6 class="customer-name">Emma Watson</h6>
+                                            <p class="customer-email">emma.w@example.com</p>
+                                        </div>
+                                        <span class="badge-status status-pending">New</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="col-12">
+                            <div class="custom-card">
+                                <div class="card-header-custom">
+                                    <h5 class="card-title">Recent Activity</h5>
+                                </div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon"><i class="fa-solid fa-cart-plus"></i></div>
+                                        <div class="timeline-content">
+                                            <h6>New Order Placed</h6>
+                                            <p>John Doe placed order #ORD-001</p>
+                                            <span class="timeline-time">5 mins ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon" style="color: #06d6a0; border-color: #06d6a0;"><i class="fa-solid fa-user-plus"></i></div>
+                                        <div class="timeline-content">
+                                            <h6>New Customer Registered</h6>
+                                            <p>Emma Watson joined the platform</p>
+                                            <span class="timeline-time">1 hour ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon" style="color: #f9c22e; border-color: #f9c22e;"><i class="fa-solid fa-box"></i></div>
+                                        <div class="timeline-content">
+                                            <h6>Product Updated</h6>
+                                            <p>MacBook Air M2 price updated</p>
+                                            <span class="timeline-time">3 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div>&copy; 2024 StoreAdmin. All rights reserved.</div>
+            <div class="footer-links">
+                <span>Version 1.0.0</span>
+                <a href="#">Support</a>
+                <a href="#">Terms</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='admin/js/app.js') }}"></script>
+</body>
+</html>

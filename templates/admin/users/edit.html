@@ -1,0 +1,49 @@
+{% extends "admin/shared/master.html" %}
+
+{% block title %}Edit User | Enterprise Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column mb-4">
+    <h2 class="fw-bold mb-1">Edit User</h2>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard_full') }}" class="text-decoration-none">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('admin_user_list') }}" class="text-decoration-none">Users</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit User</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4">
+        <form method="post" action="{{ url_for('admin_user_edit', id=user.id) }}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Username</label>
+                    <input type="text" name="username" class="form-control" required placeholder="Enter username" value="{{ user.username }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Full Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter full name" value="{{ user.name }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Email Address</label>
+                    <input type="email" name="email" class="form-control" required placeholder="Enter email address" value="{{ user.email }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Phone Number</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="Enter phone number" value="{{ user.phone }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Password <small class="text-muted">(leave blank to keep current)</small></label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter new password">
+                </div>
+            </div>
+            <div class="mt-4 pt-2">
+                <a href="{{ url_for('admin_user_list') }}" class="btn btn-secondary px-4 me-2"><i class="fa-solid fa-times me-1"></i> Cancel</a>
+                <button type="submit" class="btn btn-primary px-4"><i class="fa-solid fa-save me-1"></i> Update User</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

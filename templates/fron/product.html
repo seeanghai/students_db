@@ -9,7 +9,7 @@
             <div class="col-md-6">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="/" class="text-muted text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url_for('home') }}" class="text-muted text-decoration-none">Home</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Shop</li>
                     </ol>
                 </nav>
@@ -31,16 +31,18 @@
                     <h5 class="mb-2" style="font-size: 1rem; height: 3rem; overflow: hidden;">{{ p.title }}</h5>
                     <div class="d-flex justify-content-between align-items-center mt-3">
                         <span class="product-price">${{ p.price }}</span>
-                        <div class="d-flex gap-2">
-                            <a href="/product/{{ p.id }}" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-eye"></i></a>
-                            <button class="btn btn-sm btn-premium rounded-circle add-to-cart-btn"
-                                    data-id="{{ p.id }}"
-                                    data-title="{{ p.title }}"
-                                    data-price="{{ p.price }}"
-                                    data-image="{{ p.image }}">
-                                <i class="bi bi-plus-lg"></i>
-                            </button>
-                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', id=p.id) }}" class="btn-view-detail" title="View Details">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <button class="btn-add-to-cart add-to-cart-btn"
+                                data-id="{{ p.id }}"
+                                data-title="{{ p.title }}"
+                                data-price="{{ p.price }}"
+                                data-image="{{ p.image }}">
+                            <i class="bi bi-bag-plus"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
             </div>
